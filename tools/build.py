@@ -8,6 +8,7 @@
 Edit text in content.py, layout in template.html, then run:  python3 tools/build.py
 """
 import importlib.util, json, pathlib, re, sys
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("content", ROOT / "src" / "content.py")
