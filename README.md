@@ -6,9 +6,13 @@ Senior media buyer based in Baghdad. Website × Meta funnels, Meta, TikTok, Goog
 
 ## Editing
 
-- `index.html` is the English page and the single source of the design.
-- `ar.html` is generated from it. After changing `index.html`, run `python3 tools/build_ar.py`.
-  If you change English text, update its Arabic pair in `tools/build_ar.py`; the build stops and names any string it can't find.
-- Images live in `img/`.
+Both pages are generated, so English and Arabic always share the same design:
+
+- `src/content.py`: every text, in English and Arabic side by side, plus the campaign data
+- `src/template.html`: page structure
+- `src/style.css`: styles
+
+After any change run `python3 tools/build.py`. It writes `index.html` (English) and `ar.html` (Arabic).
+Images live in `img/`.
 
 Contact: 0771 721 0050 · zdj1577@gmail.com
