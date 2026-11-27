@@ -11,6 +11,8 @@
 <meta property="og:image" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/img/og.jpg">
 <meta property="og:url" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://hashimsb4-oss.github.io/hashim-salman-portfolio/">
+<link rel="alternate" hreflang="ar" href="https://hashimsb4-oss.github.io/hashim-salman-portfolio/ar.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -61,11 +63,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px "Space Grotesk",sans-serif;flex:none}
 .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--cob);color:#fff;font-size:15px}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
 .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:var(--mute);min-height:44px;display:flex;align-items:center}
 .links a[aria-current=page]{color:var(--ink);background:var(--pale)}
 .links a.hl{color:var(--cobd)}
-@media(max-width:900px){.nav{flex-wrap:wrap;gap:4px}.links{margin-left:0;width:100%}}
+@media(max-width:900px){.nav{flex-wrap:wrap;gap:4px}.links{margin-inline-start:0;width:100%}}
 /* views */
 .view{display:none}.view.on{display:block}
 /* hero */
@@ -80,17 +82,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.who{aspect-ratio:1/1;max-height:440px}}
 /* figures */
 .figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
-.fig1{padding:22px 18px 22px 0;border-right:1px solid var(--line)}
+.fig1{padding-block:22px;padding-inline:0 18px;border-inline-end:1px solid var(--line)}
 .fig1:last-child{border:0}
 .fig1 b{display:block;font:600 clamp(26px,3vw,36px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
 .fig1 span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-.fig1+.fig1{padding-left:18px}
-@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}}
+.fig1+.fig1{padding-inline-start:18px}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1{border-inline-end:0;border-bottom:1px solid var(--line);padding-inline-start:0!important}}
 .cobalt .figs,.cobalt .fig1{border-color:rgba(255,255,255,.25)}.cobalt .fig1 span{color:rgba(255,255,255,.78)}
 .dark .figs,.dark .fig1,.yt .figs,.yt .fig1{border-color:#222b48}.dark .fig1 span,.yt .fig1 span{color:#a3abc2}
 /* schematic */
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);gap:0;position:relative;margin-top:60px}
-.node{position:relative;padding:0 18px 0 0}
+.node{position:relative;padding-inline-end:18px}
 .node .box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;height:100%;position:relative;z-index:1}
 .node .box.key{border-color:var(--cob);box-shadow:0 0 0 4px color-mix(in srgb,var(--cob) 14%,transparent)}
 .node h3{font-size:18px}
@@ -98,7 +100,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .tag{display:inline-block;font:600 12.5px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--cobd);margin-bottom:10px}
 .tag.c{background:color-mix(in srgb,var(--coral) 14%,transparent);color:#d63c1b}
 .tag.g{background:color-mix(in srgb,#12b76a 15%,transparent);color:var(--ok)}
-.node:not(:last-child)::after{content:"";position:absolute;top:50%;right:0;width:18px;height:2px;background:var(--cob)}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:0;width:18px;height:2px;background:var(--cob)}
 .branch{display:grid;gap:12px}
 .flow.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .wire{position:absolute;left:0;right:0;top:-18px;height:2px;background:repeating-linear-gradient(90deg,var(--cob) 0 8px,transparent 8px 14px);opacity:.7}
@@ -106,8 +108,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .pale .wire::before{background:var(--pale)}
 .pulse{position:absolute;top:-23px;width:12px;height:12px;border-radius:50%;background:var(--cob);box-shadow:0 0 0 6px color-mix(in srgb,var(--cob) 22%,transparent);animation:run 4.5s linear infinite}
 @keyframes run{from{left:96%}to{left:2%}}
+@keyframes runr{from{left:2%}to{left:96%}}
+[dir=rtl] .pulse{animation-name:runr}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;left:50%}}
-@media(max-width:900px){.flow,.flow.f4{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px}.node{padding:0}.node:not(:last-child)::after{top:auto;bottom:-18px;left:28px;right:auto;width:2px;height:18px}.wire,.pulse{display:none}}
+@media(max-width:900px){.flow,.flow.f4{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px}.node{padding:0}.node:not(:last-child)::after{top:auto;bottom:-18px;inset-inline-start:28px;inset-inline-end:auto;width:2px;height:18px}.wire,.pulse{display:none}}
 /* shots */
 .shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .shot button{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -144,20 +148,20 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .chip[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
 /* tables + bars */
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 th{font:600 13.5px Inter,sans-serif;color:var(--mute)}
-td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 .case table{min-width:540px}
 .bars{display:grid;gap:8px;margin-top:18px}
 .bar{display:grid;grid-template-columns:56px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
 .bar .tr{height:26px;background:var(--pale);border-radius:6px;overflow:hidden}
-.bar .fl{height:100%;background:var(--cob);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.bar .fl{height:100%;background:var(--cob);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:8px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
 .bar.best .fl{background:#12b76a}
-.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.bar b{font-variant-numeric:tabular-nums;text-align:end}
 .yt .bar .tr{background:#161d36}.yt .bar .fl{background:var(--coral)}
 /* quote */
-.quote{border-left:4px solid var(--cob);padding:6px 0 6px 22px}
+.quote{border-inline-start:4px solid var(--cob);padding-block:6px;padding-inline:22px 0}
 .quote p{font:500 clamp(19px,2vw,23px)/1.45 "Space Grotesk",sans-serif;color:var(--ink)}
 .quote p+p{margin-top:12px}
 .quote cite{display:block;margin-top:14px;font-style:normal;color:var(--mute);font-size:14px}
@@ -165,9 +169,9 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 .prob h3::before{content:"";display:block;width:28px;height:28px;border-radius:8px;margin-bottom:14px;background:color-mix(in srgb,var(--coral) 16%,transparent);border:2px solid var(--coral)}
 .fix h3::before{content:"";display:block;width:28px;height:28px;border-radius:8px;margin-bottom:14px;background:color-mix(in srgb,var(--cob) 14%,transparent);border:2px solid var(--cob)}
 ul.check{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-ul.check li{padding-left:30px;position:relative}
-ul.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:5px;background:var(--cob);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='5'/%3E%3C/svg%3E");}
-ul.check li::after{content:"";position:absolute;left:6px;top:7px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+ul.check li{padding-inline-start:30px;position:relative}
+ul.check li::before{content:"";position:absolute;inset-inline-start:0;top:4px;width:18px;height:18px;border-radius:5px;background:var(--cob);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='5'/%3E%3C/svg%3E");}
+ul.check li::after{content:"";position:absolute;inset-inline-start:6px;top:7px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 details{border-top:1px solid var(--line);padding:18px 0}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font:600 19px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
@@ -193,7 +197,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 /* lightbox */
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(5,8,18,.95)}
 dialog::backdrop{background:rgba(5,8,18,.9)}
-.lbwrap{position:absolute;inset:0 0 72px;overflow:auto;display:grid;place-items:center;padding:16px;-webkit-overflow-scrolling:touch}
+.lbwrap{direction:ltr;position:absolute;inset:0 0 72px;overflow:auto;display:grid;place-items:center;padding:16px;-webkit-overflow-scrolling:touch}
 .lbwrap img{border-radius:8px;background:#fff;max-width:100%;max-height:100%;width:auto;height:auto}
 .lbwrap.pan{place-items:start}.lbwrap.pan img{max-width:none;max-height:none}
 .lbbar{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;gap:12px;justify-content:center;align-items:center}
@@ -201,8 +205,11 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 .lbbar #lbx{background:var(--cob);color:#fff}
 .small{font-size:13.5px;color:var(--mute)}
 .mt{margin-top:28px}.mt2{margin-top:44px}
+/* language switch */
+.lang{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--cob);color:var(--cobd);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.lang:hover{background:var(--cob);color:#fff}
 /* menu, sheet, fab, next-page, zoom hint */
-.menu-btn{display:none;margin-left:auto;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;place-content:center;gap:5px;padding:0}
+.menu-btn{display:none;margin-inline-start:auto;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;place-content:center;gap:5px;padding:0}
 .menu-btn span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
 .menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
@@ -214,19 +221,19 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 .sheet a small{color:var(--mute);font-size:14px}
 .sheet a[aria-current=page]{background:var(--pale)}
 .sheet a[aria-current=page] b{color:var(--cobd)}
-.fab{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;background:#12b76a;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.fab{display:none;position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;background:#12b76a;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .nextp{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;padding:26px max(5vw,16px);border-top:1px solid var(--line);background:var(--pale)}
 .nextp small{display:block;color:var(--mute);font-size:14px}
 .nextp b{font:600 clamp(22px,3vw,30px) "Space Grotesk",sans-serif}
 .nextp i{font-style:normal;font-size:28px;color:var(--cobd)}
 .yt .nextp{background:#0f1428;border-color:#222b48;color:#eef1fb}.yt .nextp small{color:#a3abc2}.yt .nextp i{color:var(--coral)}
 .shot button{position:relative}
-.shot button::after{content:"Tap to zoom";position:absolute;right:10px;bottom:10px;font:600 12.5px Inter,sans-serif;background:rgba(11,13,18,.78);color:#fff;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
+.shot button::after{content:var(--zoomtxt,"Tap to zoom");position:absolute;inset-inline-end:10px;bottom:10px;font:600 12.5px Inter,sans-serif;background:rgba(11,13,18,.78);color:#fff;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
 .shot button:hover::after,.shot button:focus-visible::after{opacity:1}
 .cnav{display:none;gap:10px;margin-top:14px}
 .chips.sticky{position:sticky;top:69px;z-index:10;background:var(--bg);padding:10px 0;margin-bottom:-10px}
 @media(max-width:900px){
- .links{display:none}.menu-btn{display:grid}.nav{flex-wrap:nowrap;padding-block:10px}
+ .links{display:none}.menu-btn{display:grid;margin-inline-start:0}.lang{margin-inline-start:auto}.nav{flex-wrap:nowrap;padding-block:10px;gap:10px}
  .chips.sticky{top:68px}
 }
 @media(max-width:760px){
@@ -270,8 +277,8 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
  .case table{min-width:0}
  table.stack thead{display:none}
  table.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}
- table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
- table.stack td::before{content:attr(data-l);color:var(--mute);font-size:13.5px;text-align:left}
+ table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:end}
+ table.stack td::before{content:attr(data-l);color:var(--mute);font-size:13.5px;text-align:start}
  table.stack td:first-child{font:600 16px "Space Grotesk",sans-serif;justify-content:flex-start}
  table.stack td:first-child::before{display:none}
  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
@@ -280,7 +287,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
  /* youtube */
  .ytc{gap:16px;padding:28px 0}.ytc>div{order:-1}
  .ytc dd{font-size:19px}
- .quote{padding-left:16px}.quote p{font-size:18px}
+ .quote{padding-inline-start:16px}.quote p{font-size:18px}
  summary{font-size:17px}
  .contact a.big{font-size:22px}
 }
@@ -298,6 +305,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     <a href="#automation">Automation</a>
     <a href="#contact">About &amp; contact</a>
   </div>
+  <a class="lang" id="langLink" data-base="ar.html" href="ar.html" hreflang="ar" lang="ar" title="النسخة العربية">العربية</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="sheet" id="sheet" hidden>
@@ -325,7 +333,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
       <div class="htxt">
         <p class="kick">Senior media buyer · Baghdad, Iraq</p>
         <h1>Cash on delivery hides your buyers. I wire your website to Meta so it finds them anyway.</h1>
-        <p class="lede">Five years running paid media on Meta, TikTok, Google and LinkedIn for retail, real-estate, franchise and e-commerce brands across Iraq and MENA. My speciality: website funnels where every Add to Cart is a verified phone number Meta can learn from.</p>
+        <p class="lede">More than eight years running paid media on Meta, TikTok, Google and LinkedIn for retail, real-estate, franchise and e-commerce brands across Iraq and MENA. My speciality: website funnels where every Add to Cart is a verified phone number Meta can learn from.</p>
         <div class="row mt">
           <a class="btn fill" href="#funnel">See how the funnel works</a>
           <a class="btn" href="https://wa.me/9647717210050">WhatsApp me</a>
@@ -334,7 +342,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     </div>
     <div class="wrap mt2">
       <div class="figs">
-        <div class="fig1"><b>5+ yrs</b><span>Managing paid media accounts</span></div>
+        <div class="fig1"><b>8+ yrs</b><span>Managing paid media accounts</span></div>
         <div class="fig1"><b>$15K+/mo</b><span>Spend managed for a single brand</span></div>
         <div class="fig1"><b>2,839</b><span>Verified website Adds to Cart in 30 days</span></div>
         <div class="fig1"><b>$0.59</b><span>Average cost per verified Add to Cart</span></div>
@@ -578,7 +586,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
       <div>
         <p class="kick">About</p>
         <h1>Performance marketing, measured in results.</h1>
-        <p class="lede">5+ years of paid media for franchises, retail chains, e-commerce brands, real-estate developers, service businesses and lead-gen operations across Iraq and MENA, from single-outlet accounts to brands spending five figures a month.</p>
+        <p class="lede">8+ years of paid media for franchises, retail chains, e-commerce brands, real-estate developers, service businesses and lead-gen operations across Iraq and MENA, from single-outlet accounts to brands spending five figures a month.</p>
         <h3 class="mt2">What I do</h3>
         <ul class="check">
           <li><b>Media buying</b> on Meta, TikTok, Google &amp; YouTube and LinkedIn: awareness, traffic, engagement, messages and conversions</li>
@@ -697,11 +705,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)setMe
 const show=()=>{let h=(location.hash||'#home').slice(1);if(!views.some(v=>v.dataset.view===h))h='home';
  views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));
  links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const ll=document.getElementById('langLink');ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
  setMenu(false);window.scrollTo(0,0);};
 window.addEventListener('hashchange',show);show();
 
 const wg=document.getElementById('workGrid');
-document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>{const c=wg.querySelector('.work');wg.scrollBy({left:(c.offsetWidth+14)*+b.dataset.car,behavior:'smooth'})}));
+const D=document.documentElement.dir==='rtl'?-1:1;
+document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>{const c=wg.querySelector('.work');wg.scrollBy({left:(c.offsetWidth+14)*+b.dataset.car*D,behavior:'smooth'})}));
 wg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=wg.querySelector('.work');wg.scrollBy({left:(c.offsetWidth+14)*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})}});
 
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbw=document.getElementById('lbw'),lbz=document.getElementById('lbz');
