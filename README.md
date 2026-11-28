@@ -16,4 +16,4 @@ Both pages are generated, so English and Arabic always share the same design:
 After any change run `python3 tools/build.py`. It writes `index.html` (English) and `ar.html` (Arabic).
 Images live in `img/`.
 
-Contact: 0771 721 0050 · zdj1577@gmail.com
+Contact: 0771 721 0050 · hashims.b.4@gmail.com
