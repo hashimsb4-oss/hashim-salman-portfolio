@@ -326,6 +326,10 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 @media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}.sig div{grid-template-columns:minmax(0,1fr) 80px}.idea{padding:20px}.idea b{font-size:26px}}
 .stats{display:grid;gap:10px}.stats.s2{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chapter .lede+.lede{margin-top:12px}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.logos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
+@media(max-width:1000px){.logos{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.logos img{border-radius:10px}}
 
 :root{--fb:Inter,system-ui,sans-serif;--fh:"Space Grotesk",Inter,sans-serif;--zoomtxt:"Tap to zoom";--wiretxt:"Signal back to Meta: verified phone, hashed"}
 </style>
@@ -387,6 +391,36 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 
   <div class="band">
     <div class="wrap">
+      <p class="kick">Clients</p>
+      <h2>Brands I've worked with.</h2>
+      <p class="lede">From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.</p>
+      <ul class="logos mt" aria-label="Brands I've worked with.">
+        <li><img src="img/clients/lavender.webp" alt="Lavender" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/misk-bank.webp" alt="Misk Islamic Bank" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/jt.webp" alt="JT" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/europcar.webp" alt="Europcar" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/waterfront.webp" alt="Waterfront" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/original-chicken.webp" alt="Original Chicken" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/coming-soon.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/future-gate.webp" alt="Future Gate Real Estate" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/s-brand.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/boost-balance.webp" alt="Boost &amp; Balance" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/ve-beauty.webp" alt="Vē Beauty Care" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/greenline.webp" alt="Greenline Creative Company" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/hepiq.webp" alt="HEPIQ" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/asimati.webp" alt="Asimati" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/nara.webp" alt="Nara by Naranj" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/casper-gambinis.webp" alt="Casper &amp; Gambini's" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/naranj.webp" alt="Naranj" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/shinon.webp" alt="Shinon" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/ms.webp" alt="MS" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/alaq-baghdad.webp" alt="Alaq Baghdad" width="256" height="256" loading="lazy"></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap">
       <p class="kick">Selected work</p>
       <h2>Results from real ad accounts.</h2>
       <p class="lede">Every number on this site comes straight from Meta Ads Manager, TikTok Ads or Google Ads. Click through for the full story.</p>
@@ -402,7 +436,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     </div>
   </div>
 
-  <div class="band pale">
+  <div class="band">
     <div class="wrap">
       <p class="kick">What I do</p>
       <h2>Everything a paid campaign needs, from the pixel to the report.</h2>
@@ -417,7 +451,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     </div>
   </div>
 
-  <div class="band">
+  <div class="band pale">
     <div class="wrap">
       <p class="kick">How I think</p>
       <h2>Three things I've learned running campaigns in Iraq.</h2>

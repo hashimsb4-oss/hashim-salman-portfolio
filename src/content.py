@@ -95,6 +95,13 @@ T = {
     '<bdi dir="ltr">+21.1</bdi> مليون'),
 'f5s': ('YouTube views for real-estate brands',
     'مشاهدة YouTube لشركات عقارية'),
+# ---------- clients ----------
+'cl_kick': ('Clients',
+    'العملاء'),
+'cl_h2': ("Brands I've worked with.",
+    'براندات اشتغلت وياها.'),
+'cl_lede': ('From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.',
+    'من مصارف وشركات عقارية، لمطاعم ومحلات ومنصات تعليم وبراندات تجميل بالعراق.'),
 'sw_kick': ('Selected work',
     'أبرز الشغل'),
 'sw_h2': ('Results from real ad accounts.',

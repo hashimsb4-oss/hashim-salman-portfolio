@@ -326,6 +326,10 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 @media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}.sig div{grid-template-columns:minmax(0,1fr) 80px}.idea{padding:20px}.idea b{font-size:26px}}
 .stats{display:grid;gap:10px}.stats.s2{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chapter .lede+.lede{margin-top:12px}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.logos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
+@media(max-width:1000px){.logos{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.logos img{border-radius:10px}}
 
 :root{--fb:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;--fh:"Space Grotesk","IBM Plex Sans Arabic",sans-serif;--zoomtxt:"اضغط حتى تكبر";--wiretxt:"إشارة ترجع لـMeta: رقم موثّق ومشفّر"}
 body{line-height:1.7}
@@ -392,6 +396,36 @@ h1{font-size:clamp(30px,4.4vw,50px)}
 
   <div class="band">
     <div class="wrap">
+      <p class="kick">العملاء</p>
+      <h2>براندات اشتغلت وياها.</h2>
+      <p class="lede">من مصارف وشركات عقارية، لمطاعم ومحلات ومنصات تعليم وبراندات تجميل بالعراق.</p>
+      <ul class="logos mt" aria-label="براندات اشتغلت وياها.">
+        <li><img src="img/clients/lavender.webp" alt="Lavender" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/misk-bank.webp" alt="Misk Islamic Bank" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/jt.webp" alt="JT" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/europcar.webp" alt="Europcar" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/waterfront.webp" alt="Waterfront" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/original-chicken.webp" alt="Original Chicken" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/coming-soon.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/future-gate.webp" alt="Future Gate Real Estate" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/s-brand.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/boost-balance.webp" alt="Boost &amp; Balance" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/ve-beauty.webp" alt="Vē Beauty Care" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/greenline.webp" alt="Greenline Creative Company" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/hepiq.webp" alt="HEPIQ" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/asimati.webp" alt="Asimati" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/nara.webp" alt="Nara by Naranj" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/casper-gambinis.webp" alt="Casper &amp; Gambini's" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/naranj.webp" alt="Naranj" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/shinon.webp" alt="Shinon" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/ms.webp" alt="MS" width="256" height="256" loading="lazy"></li>
+        <li><img src="img/clients/alaq-baghdad.webp" alt="Alaq Baghdad" width="256" height="256" loading="lazy"></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band pale">
+    <div class="wrap">
       <p class="kick">أبرز الشغل</p>
       <h2>نتائج من حسابات إعلانية حقيقية.</h2>
       <p class="lede">كل رقم هنا مأخوذ مباشرة من Meta Ads Manager أو TikTok Ads أو Google Ads. اضغط على أي حملة حتى تشوف التفاصيل.</p>
@@ -407,7 +441,7 @@ h1{font-size:clamp(30px,4.4vw,50px)}
     </div>
   </div>
 
-  <div class="band pale">
+  <div class="band">
     <div class="wrap">
       <p class="kick">شنو أقدّم</p>
       <h2>كل شي تحتاجه الحملة، من الـPixel لحد التقرير.</h2>
@@ -422,7 +456,7 @@ h1{font-size:clamp(30px,4.4vw,50px)}
     </div>
   </div>
 
-  <div class="band">
+  <div class="band pale">
     <div class="wrap">
       <p class="kick">شلون أفكر</p>
       <h2>3 أشياء تعلمتها من إدارة الحملات بالعراق.</h2>
