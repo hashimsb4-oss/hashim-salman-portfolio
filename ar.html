@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>هاشم سلمان · Senior Media Buyer</title>
 <meta name="description" content="هاشم سلمان، Media Buyer ببغداد بخبرة أكثر من 8 سنين بإعلانات Meta وTikTok وGoogle وYouTube وLinkedIn. نتائج حملات حقيقية، طريقة الشغل، والتواصل.">
-<meta name="theme-color" content="#1240e0">
+<meta name="theme-color" content="#0b5a44">
 <meta property="og:title" content="هاشم سلمان · Senior Media Buyer">
 <meta property="og:description" content="Media Buyer ببغداد بخبرة أكثر من 8 سنين. إعلانات تجيبلك زبائن، مو بس كليكات.">
 <meta property="og:image" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/img/og.jpg">
@@ -16,17 +16,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--bg:light-dark(#ffffff,#07120e);--ink:light-dark(#0a1611,#e8f4ee);--mute:light-dark(#4a5c54,#9fb8ad);
+--pale:light-dark(#e9f5ef,#0f2a21);--line:light-dark(#cde4da,#1f3d33);--card:light-dark(#ffffff,#0c1a15);
+--cob:#0b5a44;--cobd:light-dark(#0a4d3a,#5fd3a5);--coral:#ff6b4a;--ok:light-dark(#0f8a5a,#3ad19a);--night:#051510;
+--dline:#1d3a30;--dcard:#0b1d17;--dcard2:#10251e;--dline2:#29483c;--dtrack:#12261f;--dmute:#9fb8ad;--dink:#e8f4ee;--kickon:#9fe3c6;--shadow:rgba(3,40,28,.35)}
+
 
 /* VOICE: a senior media buyer's portfolio: confident, exact, shows the receipts.
    IDEA: an engineering datasheet of campaigns: real dashboards in framed plates, figures on one baseline.
    PICTURE: his portrait at its own 3:4 proportions beside the name; Ads Manager plates carry the work.
-   COLOUR and TYPE: cobalt fields, white, ink, pale cobalt zones; coral for YouTube. Space Grotesk + Inter (Plex Arabic in Arabic).
+   COLOUR and TYPE: emerald fields, white, ink, pale mint zones; warm coral accent for YouTube (palette lives in theme.css). Space Grotesk + Inter (Plex Arabic in Arabic).
    LAYOUT: six hash-routed pages, full-width bands, panels on one baseline, stacked and swipeable on phones. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#eef1fb);--mute:light-dark(#4a5163,#a3abc2);
---pale:light-dark(#eef2ff,#121a33);--line:light-dark(#d6ddf2,#25304f);--card:light-dark(#ffffff,#0f1528);
---cob:#1240e0;--cobd:light-dark(#0d2fae,#7d9bff);--coral:#ff5a36;--ok:light-dark(#0f8a5a,#3ad19a);
---night:#070a14}
+:root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -42,18 +43,18 @@ img{display:block;max-width:100%}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .pale{background:var(--pale)}
 .cobalt{background:var(--cob);color:#fff}
-.dark{background:var(--night);color:#eef1fb}
+.dark{background:var(--night);color:var(--dink)}
 .lede{font-size:18px;color:var(--mute);max-width:64ch;margin-top:16px}
 .cobalt .lede,.dark .lede,.yt .lede{color:rgba(255,255,255,.82)}
 .kick{font:600 14px/1.2 var(--fh);color:var(--cobd);margin-bottom:14px}
-.cobalt .kick{color:#b9c8ff}.dark .kick{color:var(--coral)}
+.cobalt .kick{color:var(--kickon)}.dark .kick{color:var(--coral)}
 .grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .panel p{color:var(--mute);margin-top:8px}
-.dark .panel{background:#0f1428;border-color:#222b48}.dark .panel p{color:#a3abc2}
+.dark .panel{background:var(--dcard);border-color:var(--dline)}.dark .panel p{color:var(--dmute)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px var(--fh);text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
 .btn.fill{background:#fff;color:var(--cob);border-color:#fff}
 .btn.blue{background:var(--cob);color:#fff;border-color:var(--cob)}
@@ -73,7 +74,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .view{display:none}.view.on{display:block}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
-.who{position:relative;aspect-ratio:896/1195;border-radius:18px;overflow:hidden;background:#0b0d12;box-shadow:0 24px 60px rgba(4,14,60,.35)}
+.who{position:relative;aspect-ratio:896/1195;border-radius:18px;overflow:hidden;background:#0b0d12;box-shadow:0 24px 60px var(--shadow)}
 .who img{width:100%;height:100%;object-fit:cover}
 .who figcaption{position:absolute;inset-inline:14px;bottom:14px;background:rgba(11,13,18,.72);backdrop-filter:blur(8px);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .who figcaption b{font:600 15px var(--fh)}
@@ -92,7 +93,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .fig1+.fig1{padding-inline-start:18px}
 @media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1{border-inline-end:0;border-bottom:1px solid var(--line);padding-inline-start:0!important}}
 .cobalt .figs,.cobalt .fig1{border-color:rgba(255,255,255,.25)}.cobalt .fig1 span{color:rgba(255,255,255,.78)}
-.dark .figs,.dark .fig1,.yt .figs,.yt .fig1{border-color:#222b48}.dark .fig1 span,.yt .fig1 span{color:#a3abc2}
+.dark .figs,.dark .fig1,.yt .figs,.yt .fig1{border-color:var(--dline)}.dark .fig1 span,.yt .fig1 span{color:var(--dmute)}
 /* schematic */
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);gap:0;position:relative;margin-top:60px}
 .node{position:relative;padding-inline-end:18px}
@@ -101,7 +102,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .node h3{font-size:18px}
 .node p{color:var(--mute);font-size:14.5px;margin-top:6px}
 .tag{display:inline-block;font:600 12.5px var(--fb);padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--cobd);margin-bottom:10px}
-.tag.c{background:color-mix(in srgb,var(--coral) 14%,transparent);color:#d63c1b}
+.tag.c{background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--coral)}
 .tag.g{background:color-mix(in srgb,#12b76a 15%,transparent);color:var(--ok)}
 .node:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:0;width:18px;height:2px;background:var(--cob)}
 .branch{display:grid;gap:12px}
@@ -121,10 +122,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .shot button:focus-visible{outline:3px solid var(--coral)}
 .shot img{width:100%;height:auto;background:#fff}
 .shot figcaption{font-size:13.5px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--line)}
-.dark .shot,.yt .shot{border-color:#222b48;background:#0f1428}.dark .shot figcaption,.yt .shot figcaption{color:#a3abc2;border-color:#222b48}
+.dark .shot,.yt .shot{border-color:var(--dline);background:var(--dcard)}.dark .shot figcaption,.yt .shot figcaption{color:var(--dmute);border-color:var(--dline)}
 .chrome{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--pale)}
 .chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dark .chrome{background:#141b33;border-color:#222b48}.dark .chrome i{background:#2c375a}
+.dark .chrome{background:var(--dcard2);border-color:var(--dline)}.dark .chrome i{background:var(--dline2)}
 /* cards linking */
 .work{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);transition:transform .2s,border-color .2s}
 .work:hover{transform:translateY(-3px);border-color:var(--cob)}
@@ -162,7 +163,7 @@ td.num,th.num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-num
 .bar .fl{height:100%;background:var(--cob);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:8px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
 .bar.best .fl{background:#12b76a}
 .bar b{font-variant-numeric:tabular-nums;text-align:end}
-.yt .bar .tr{background:#161d36}.yt .bar .fl{background:var(--coral)}
+.yt .bar .tr{background:var(--dtrack)}.yt .bar .fl{background:var(--coral)}
 /* quote */
 .quote{border-inline-start:4px solid var(--cob);padding-block:6px;padding-inline:22px 0}
 .quote p{font:500 clamp(19px,2vw,23px)/1.45 var(--fh);color:var(--ink)}
@@ -182,10 +183,10 @@ summary::after{content:"+";color:var(--cobd);font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);margin-top:10px;max-width:72ch}
 /* yt */
-.yt{background:var(--night);color:#eef1fb}
-.ytc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;padding:32px 0;border-top:1px solid #222b48;align-items:center}
+.yt{background:var(--night);color:var(--dink)}
+.ytc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;padding:32px 0;border-top:1px solid var(--dline);align-items:center}
 .ytc dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0 0}
-.ytc dt{color:#a3abc2;font-size:13.5px}.ytc dd{margin:2px 0 0;font:600 22px var(--fh);white-space:nowrap}
+.ytc dt{color:var(--dmute);font-size:13.5px}.ytc dd{margin:2px 0 0;font:600 22px var(--fh);white-space:nowrap}
 .pill{display:inline-block;background:var(--coral);color:#fff;font:600 13px var(--fb);padding:4px 10px;border-radius:999px}
 @media(max-width:860px){.ytc{grid-template-columns:minmax(0,1fr)}}
 .teaser{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
@@ -229,7 +230,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 .nextp small{display:block;color:var(--mute);font-size:14px}
 .nextp b{font:600 clamp(22px,3vw,30px) var(--fh)}
 .nextp i{font-style:normal;font-size:28px;color:var(--cobd)}
-.yt .nextp{background:#0f1428;border-color:#222b48;color:#eef1fb}.yt .nextp small{color:#a3abc2}.yt .nextp i{color:var(--coral)}
+.yt .nextp{background:var(--dcard);border-color:var(--dline);color:var(--dink)}.yt .nextp small{color:var(--dmute)}.yt .nextp i{color:var(--coral)}
 .shot button{position:relative}
 .shot button::after{content:var(--zoomtxt,"Tap to zoom");position:absolute;inset-inline-end:10px;bottom:10px;font:600 12.5px var(--fb);background:rgba(11,13,18,.78);color:#fff;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
 .shot button:hover::after,.shot button:focus-visible::after{opacity:1}
@@ -319,7 +320,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 .sig i{position:relative;height:10px;border-radius:999px;background:var(--pale);overflow:hidden;display:block}
 .sig i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--cob);border-radius:999px}
 .note{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--coral) 10%,var(--card));border:1px solid color-mix(in srgb,var(--coral) 40%,transparent);font-size:15px}
-.note b{color:#d63c1b;flex:none}
+.note b{color:var(--coral);flex:none}
 .cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 @media(max-width:860px){.chapter{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}.sig div{grid-template-columns:minmax(0,1fr) 80px}.idea{padding:20px}.idea b{font-size:26px}}
@@ -589,8 +590,8 @@ h1{font-size:clamp(30px,4.4vw,50px)}
         <div class="fig1"><b>$4,965</b><span>الصرف الكلي</span></div>
       </div>
       <div class="grid g2 mt2" style="align-items:end">
-        <div><h3>نسبة المشاهدة لكل إعلان</h3><p class="small" style="margin-top:6px;color:#a3abc2">المشاهدات ÷ الظهور. فيديو البراند (1:11) مسك الانتباه أكثر شي.</p><div class="bars" id="ytBars"></div></div>
-        <p style="color:#a3abc2">كل حملة اشتغلت عليها من البداية للنهاية: طبقات الجمهور، تبديل الـCreative، والتحكم بالـBid. YouTube بأول الـFunnel، واللي يتفاعل وياه نوصله بعدين على Meta، وهناك الموقع والواتساب يكمّلون البيعة.</p>
+        <div><h3>نسبة المشاهدة لكل إعلان</h3><p class="small" style="margin-top:6px;color:var(--dmute)">المشاهدات ÷ الظهور. فيديو البراند (1:11) مسك الانتباه أكثر شي.</p><div class="bars" id="ytBars"></div></div>
+        <p style="color:var(--dmute)">كل حملة اشتغلت عليها من البداية للنهاية: طبقات الجمهور، تبديل الـCreative، والتحكم بالـBid. YouTube بأول الـFunnel، واللي يتفاعل وياه نوصله بعدين على Meta، وهناك الموقع والواتساب يكمّلون البيعة.</p>
       </div>
       <div class="mt2" id="ytCards"></div>
     </div>
@@ -674,9 +675,9 @@ h1{font-size:clamp(30px,4.4vw,50px)}
         <h2>تريد ميزانيتك الإعلانية تشتغل أقوى؟</h2>
         <p class="lede">حساب جديد من الصفر، تدقيق لحساب موجود، أو ربط موقعك بـMeta صح. گلّي وين واصل.</p>
         <div class="grid mt" style="gap:18px">
-          <div><p class="small" style="color:#b9c8ff">رقم / واتساب</p><a class="big" dir="ltr" href="https://wa.me/9647717210050">0771 721 0050</a></div>
-          <div><p class="small" style="color:#b9c8ff">الإيميل</p><a class="big" href="mailto:zdj1577@gmail.com">zdj1577@gmail.com</a></div>
-          <div><p class="small" style="color:#b9c8ff">مكاني</p><p class="big" style="font:600 24px var(--fh)">بغداد، العراق</p></div>
+          <div><p class="small" style="color:var(--kickon)">رقم / واتساب</p><a class="big" dir="ltr" href="https://wa.me/9647717210050">0771 721 0050</a></div>
+          <div><p class="small" style="color:var(--kickon)">الإيميل</p><a class="big" href="mailto:zdj1577@gmail.com">zdj1577@gmail.com</a></div>
+          <div><p class="small" style="color:var(--kickon)">مكاني</p><p class="big" style="font:600 24px var(--fh)">بغداد، العراق</p></div>
         </div>
       </div>
       <form class="panel" id="brief" style="color:var(--ink)">
@@ -713,7 +714,7 @@ document.querySelectorAll('[data-flow]').forEach(e=>e.innerHTML=D.flow);
 const ads=[["AD-10",245,.29],["AD-6",211,.35],["AD-7",167,.43],["AD-5",307,.48],["AD-11",137,.52],["AD-8",113,.53],["AD-4",172,.61],["AD-1",101,.72],["AD-3",76,.80],["AD-12",217,.81],["AD-2",80,.91]];
 const atcBars=()=>ads.map(([n,r,c],i)=>`<div class="bar${i==0?' best':''}"><span>${n}</span><div class="tr"><div class="fl" style="width:${(c/.91*100).toFixed(1)}%">${r} ${esc(L.carts)}</div></div><b>$${c.toFixed(2)}</b></div>`).join('');
 
-document.getElementById('ytBars').innerHTML=D.yt.map(a=>`<div class="bar" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 56px"><span style="color:#a3abc2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.short)}</span><div class="tr"><div class="fl" style="width:${a.vr/31*100}%"></div></div><b>${a.vr}%</b></div>`).join('');
+document.getElementById('ytBars').innerHTML=D.yt.map(a=>`<div class="bar" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 56px"><span style="color:var(--dmute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.short)}</span><div class="tr"><div class="fl" style="width:${a.vr/31*100}%"></div></div><b>${a.vr}%</b></div>`).join('');
 document.getElementById('ytCards').innerHTML=D.yt.map(a=>`<div class="ytc"><figure class="shot"><button data-zoom="img/${a.img}.webp"><img src="img/${a.img}.webp" alt="${esc(L.ytAlt+' '+a.t)}" loading="lazy"></button><figcaption>${esc(L.ytCap)}</figcaption></figure><div><span class="pill">${esc(a.len)}</span><h3 style="margin-top:12px;font-size:24px">${esc(a.t)}</h3><dl><div><dt>${esc(L.imp)}</dt><dd>${a.imp}</dd></div><div><dt>${esc(L.tv)}</dt><dd>${a.v}</dd></div><div><dt>${esc(L.vr)}</dt><dd>${a.vr}%</dd></div><div><dt>${esc(a.k)}</dt><dd>${a.kv}</dd></div><div><dt>${esc(L.spend)}</dt><dd>${a.cost}</dd></div></dl></div></div>`).join('');
 
 const shot=([f,c])=>`<figure class="shot"><div class="chrome"><i></i><i></i><i></i></div><button data-zoom="img/${f}.webp"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`;

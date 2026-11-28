@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[[title]]</title>
 <meta name="description" content="[[desc]]">
-<meta name="theme-color" content="#1240e0">
+<meta name="theme-color" content="[[@themecolor]]">
 <meta property="og:title" content="[[title]]">
 <meta property="og:description" content="[[og_desc]]">
 <meta property="og:image" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/img/og.jpg">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="[[@fonts]]" rel="stylesheet">
 <style>
+[[@theme]]
 [[@css]]
 [[@langcss]]
 </style>
@@ -275,8 +276,8 @@
         <div class="fig1"><b>$4,965</b><span>[[yt_f5]]</span></div>
       </div>
       <div class="grid g2 mt2" style="align-items:end">
-        <div><h3>[[yt_vr_h]]</h3><p class="small" style="margin-top:6px;color:#a3abc2">[[yt_vr_p]]</p><div class="bars" id="ytBars"></div></div>
-        <p style="color:#a3abc2">[[yt_body]]</p>
+        <div><h3>[[yt_vr_h]]</h3><p class="small" style="margin-top:6px;color:var(--dmute)">[[yt_vr_p]]</p><div class="bars" id="ytBars"></div></div>
+        <p style="color:var(--dmute)">[[yt_body]]</p>
       </div>
       <div class="mt2" id="ytCards"></div>
     </div>
@@ -360,9 +361,9 @@
         <h2>[[ct_h2]]</h2>
         <p class="lede">[[ct_lede]]</p>
         <div class="grid mt" style="gap:18px">
-          <div><p class="small" style="color:#b9c8ff">[[ct_phone]]</p><a class="big" dir="ltr" href="https://wa.me/9647717210050">0771 721 0050</a></div>
-          <div><p class="small" style="color:#b9c8ff">[[ct_email]]</p><a class="big" href="mailto:zdj1577@gmail.com">zdj1577@gmail.com</a></div>
-          <div><p class="small" style="color:#b9c8ff">[[ct_based]]</p><p class="big" style="font:600 24px var(--fh)">[[ct_city]]</p></div>
+          <div><p class="small" style="color:var(--kickon)">[[ct_phone]]</p><a class="big" dir="ltr" href="https://wa.me/9647717210050">0771 721 0050</a></div>
+          <div><p class="small" style="color:var(--kickon)">[[ct_email]]</p><a class="big" href="mailto:zdj1577@gmail.com">zdj1577@gmail.com</a></div>
+          <div><p class="small" style="color:var(--kickon)">[[ct_based]]</p><p class="big" style="font:600 24px var(--fh)">[[ct_city]]</p></div>
         </div>
       </div>
       <form class="panel" id="brief" style="color:var(--ink)">
@@ -399,7 +400,7 @@ document.querySelectorAll('[data-flow]').forEach(e=>e.innerHTML=D.flow);
 const ads=[["AD-10",245,.29],["AD-6",211,.35],["AD-7",167,.43],["AD-5",307,.48],["AD-11",137,.52],["AD-8",113,.53],["AD-4",172,.61],["AD-1",101,.72],["AD-3",76,.80],["AD-12",217,.81],["AD-2",80,.91]];
 const atcBars=()=>ads.map(([n,r,c],i)=>`<div class="bar${i==0?' best':''}"><span>${n}</span><div class="tr"><div class="fl" style="width:${(c/.91*100).toFixed(1)}%">${r} ${esc(L.carts)}</div></div><b>$${c.toFixed(2)}</b></div>`).join('');
 
-document.getElementById('ytBars').innerHTML=D.yt.map(a=>`<div class="bar" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 56px"><span style="color:#a3abc2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.short)}</span><div class="tr"><div class="fl" style="width:${a.vr/31*100}%"></div></div><b>${a.vr}%</b></div>`).join('');
+document.getElementById('ytBars').innerHTML=D.yt.map(a=>`<div class="bar" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 56px"><span style="color:var(--dmute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.short)}</span><div class="tr"><div class="fl" style="width:${a.vr/31*100}%"></div></div><b>${a.vr}%</b></div>`).join('');
 document.getElementById('ytCards').innerHTML=D.yt.map(a=>`<div class="ytc"><figure class="shot"><button data-zoom="img/${a.img}.webp"><img src="img/${a.img}.webp" alt="${esc(L.ytAlt+' '+a.t)}" loading="lazy"></button><figcaption>${esc(L.ytCap)}</figcaption></figure><div><span class="pill">${esc(a.len)}</span><h3 style="margin-top:12px;font-size:24px">${esc(a.t)}</h3><dl><div><dt>${esc(L.imp)}</dt><dd>${a.imp}</dd></div><div><dt>${esc(L.tv)}</dt><dd>${a.v}</dd></div><div><dt>${esc(L.vr)}</dt><dd>${a.vr}%</dd></div><div><dt>${esc(a.k)}</dt><dd>${a.kv}</dd></div><div><dt>${esc(L.spend)}</dt><dd>${a.cost}</dd></div></dl></div></div>`).join('');
 
 const shot=([f,c])=>`<figure class="shot"><div class="chrome"><i></i><i></i><i></i></div><button data-zoom="img/${f}.webp"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`;

@@ -15,6 +15,8 @@ spec = importlib.util.spec_from_file_location("content", ROOT / "src" / "content
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 tpl = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
 css = (ROOT / "src" / "style.css").read_text(encoding="utf-8")
+theme = (ROOT / "src" / "theme.css").read_text(encoding="utf-8")
+themecolor = re.search(r"--cob:(#[0-9a-fA-F]{6})", theme).group(1)
 
 keys = set(re.findall(r"\[\[(\w+)\]\]", tpl))
 missing = sorted(k for k in keys if k not in C.T)
@@ -30,7 +32,7 @@ for i, lang in enumerate(("en", "ar")):
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out = re.sub(r"\[\[(\w+)\]\]", lambda m: C.T[m.group(1)][i], tpl)
     for name, val in (("html", L["html"]), ("url", L["url"]), ("fonts", L["fonts"]), ("langlink", L["langlink"]),
-                      ("css", css), ("langcss", L["css"]), ("data", js)):
+                      ("theme", theme), ("themecolor", themecolor), ("css", css), ("langcss", L["css"]), ("data", js)):
         out = out.replace("[[@" + name + "]]", val)
     left = re.findall(r"\[\[@?\w+\]\]", out)
     if left:
