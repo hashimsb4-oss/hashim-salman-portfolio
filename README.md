@@ -13,6 +13,8 @@ Both pages are generated, so English and Arabic always share the same design:
 - `src/style.css`: styles
 - `src/theme.css`: the colour palette (charcoal & lime). Other palettes are in `themes/`; copy one over `src/theme.css` to switch
 
+The Arabic switch is hidden for now: set `SHOW_ARABIC = True` in `tools/build.py` to bring it back.
+
 After any change run `python3 tools/build.py`. It writes `index.html` (English) and `ar.html` (Arabic).
 Images live in `img/`.
 

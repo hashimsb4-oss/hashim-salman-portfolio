@@ -11,8 +11,7 @@
 <meta property="og:image" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/img/og.jpg">
 <meta property="og:url" content="[[@url]]">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="en" href="https://hashimsb4-oss.github.io/hashim-salman-portfolio/">
-<link rel="alternate" hreflang="ar" href="https://hashimsb4-oss.github.io/hashim-salman-portfolio/ar.html">
+[[@alternates]]
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="[[@fonts]]" rel="stylesheet">
 <style>
@@ -442,7 +441,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)setMe
 const show=()=>{let h=(location.hash||'#home').slice(1);h=alias[h]||h;if(!views.some(v=>v.dataset.view===h))h='home';
  views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));
  links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const ll=document.getElementById('langLink');ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
+ const ll=document.getElementById('langLink');if(ll)ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
  setMenu(false);window.scrollTo(0,0);};
 window.addEventListener('hashchange',show);show();
 

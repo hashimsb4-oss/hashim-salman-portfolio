@@ -11,8 +11,7 @@
 <meta property="og:image" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/img/og.jpg">
 <meta property="og:url" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="en" href="https://hashimsb4-oss.github.io/hashim-salman-portfolio/">
-<link rel="alternate" hreflang="ar" href="https://hashimsb4-oss.github.io/hashim-salman-portfolio/ar.html">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -237,7 +236,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 .cnav{display:none;gap:10px;margin-top:14px}
 .chips.sticky{position:sticky;top:69px;z-index:10;background:var(--bg);padding:10px 0;margin-bottom:-10px}
 @media(max-width:900px){
- .links{display:none}.menu-btn{display:grid;margin-inline-start:0}.lang{margin-inline-start:auto}.nav{flex-wrap:nowrap;padding-block:10px;gap:10px}
+ .links{display:none}.menu-btn{display:grid;margin-inline-start:auto}.lang{margin-inline-start:auto}.lang+.menu-btn{margin-inline-start:0}.nav{flex-wrap:nowrap;padding-block:10px;gap:10px}
  .chips.sticky{top:68px}
 }
 @media(max-width:760px){
@@ -371,7 +370,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     <a href="#automation">Automation</a>
     <a href="#contact">About &amp; contact</a>
   </div>
-  <a class="lang" id="langLink" data-base="ar.html" href="ar.html" hreflang="ar" lang="ar" title="النسخة العربية">العربية</a>
+  
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="sheet" id="sheet" hidden>
@@ -781,7 +780,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)setMe
 const show=()=>{let h=(location.hash||'#home').slice(1);h=alias[h]||h;if(!views.some(v=>v.dataset.view===h))h='home';
  views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));
  links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const ll=document.getElementById('langLink');ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
+ const ll=document.getElementById('langLink');if(ll)ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
  setMenu(false);window.scrollTo(0,0);};
 window.addEventListener('hashchange',show);show();
 

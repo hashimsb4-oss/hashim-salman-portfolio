@@ -214,7 +214,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 .cnav{display:none;gap:10px;margin-top:14px}
 .chips.sticky{position:sticky;top:69px;z-index:10;background:var(--bg);padding:10px 0;margin-bottom:-10px}
 @media(max-width:900px){
- .links{display:none}.menu-btn{display:grid;margin-inline-start:0}.lang{margin-inline-start:auto}.nav{flex-wrap:nowrap;padding-block:10px;gap:10px}
+ .links{display:none}.menu-btn{display:grid;margin-inline-start:auto}.lang{margin-inline-start:auto}.lang+.menu-btn{margin-inline-start:0}.nav{flex-wrap:nowrap;padding-block:10px;gap:10px}
  .chips.sticky{top:68px}
 }
 @media(max-width:760px){
