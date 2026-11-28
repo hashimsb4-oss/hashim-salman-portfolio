@@ -93,8 +93,8 @@ T = {
     'ROAS بحملات TikTok لمتجر أونلاين'),
 'f5b': ('21.1M+',
     '<bdi dir="ltr">+21.1</bdi> مليون'),
-'f5s': ('YouTube views for real-estate brands',
-    'مشاهدة YouTube لشركات عقارية'),
+'f5s': ('YouTube views in 20 days',
+    'مشاهدة YouTube بـ20 يوم'),
 # ---------- clients ----------
 'cl_kick': ('Clients',
     'العملاء'),
@@ -102,6 +102,7 @@ T = {
     'براندات اشتغلت وياها.'),
 'cl_lede': ('From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.',
     'من مصارف وشركات عقارية، لمطاعم ومحلات ومنصات تعليم وبراندات تجميل بالعراق.'),
+'cl_count': ('brands', 'براند'),
 'sw_kick': ('Selected work',
     'أبرز الشغل'),
 'sw_h2': ('Results from real ad accounts.',

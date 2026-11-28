@@ -326,10 +326,36 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 @media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}.sig div{grid-template-columns:minmax(0,1fr) 80px}.idea{padding:20px}.idea b{font-size:26px}}
 .stats{display:grid;gap:10px}.stats.s2{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chapter .lede+.lede{margin-top:12px}
-.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;--n:12}
-.logos li{flex:0 0 calc((100% - (var(--n) - 1) * 12px) / var(--n))}
-.logos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
-@media(max-width:600px){.logos{--n:4;gap:10px}.logos li{flex-basis:calc((100% - 30px) / 4)}.logos img{border-radius:10px}}
+/* client logos: two slow rows moving in opposite directions */
+.clients{padding-inline:0}
+.clients .wrap{padding-inline:max(5vw,16px)}
+.cl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.cl-n{margin:0;text-align:end}
+.cl-n b{display:block;font:600 clamp(56px,7vw,88px)/.9 var(--fh);color:var(--cobd)}
+.cl-n span{color:var(--mute);font-weight:600}
+.marquees{display:grid;gap:16px}
+.marquee{direction:ltr;display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{list-style:none;margin:0;padding:0 8px;display:flex;gap:16px;flex:none;animation:mq 55s linear infinite}
+.track.back{animation-direction:reverse;animation-duration:48s}
+.track li{flex:none;width:136px}
+.track img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(0,0,0,.08)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 16px))}}
+@media(max-width:760px){
+ .cl-head{grid-template-columns:minmax(0,1fr)}
+ .cl-n{text-align:start;display:flex;align-items:baseline;gap:10px}
+ .cl-n b{font-size:48px;display:inline}
+ .marquees{gap:12px}
+ .track{gap:12px;animation-duration:40s}.track.back{animation-duration:34s}
+ .track li{width:92px}
+ .track img{border-radius:16px}
+ @keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 12px))}}
+}
+@media(prefers-reduced-motion:reduce){
+ .track{animation:none}.track.dup{display:none}
+ .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}
+ .track li{scroll-snap-align:start}
+}
 
 :root{--fb:Inter,system-ui,sans-serif;--fh:"Space Grotesk",Inter,sans-serif;--zoomtxt:"Tap to zoom";--wiretxt:"Signal back to Meta: verified phone, hashed"}
 </style>
@@ -384,45 +410,12 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
         <div class="fig1"><b>$15K+/mo</b><span>Budget managed for a single brand</span></div>
         <div class="fig1"><b>$0.19</b><span>Per message across 5,413 conversations, 54% below similar advertisers</span></div>
         <div class="fig1"><b>3.06x</b><span>Return on ad spend on TikTok e-commerce</span></div>
-        <div class="fig1"><b>21.1M+</b><span>YouTube views for real-estate brands</span></div>
+        <div class="fig1"><b>21.1M+</b><span>YouTube views in 20 days</span></div>
       </div>
     </div>
   </div>
 
   <div class="band">
-    <div class="wrap">
-      <p class="kick">Clients</p>
-      <h2>Brands I've worked with.</h2>
-      <p class="lede">From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.</p>
-      <ul class="logos mt" aria-label="Brands I've worked with.">
-        <li><img src="img/clients/lavender.webp" alt="Lavender" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/misk-bank.webp" alt="Misk Islamic Bank" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/jt.webp" alt="JT" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/europcar.webp" alt="Europcar" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/waterfront.webp" alt="Waterfront" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/original-chicken.webp" alt="Original Chicken" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/coming-soon.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/future-gate.webp" alt="Future Gate Real Estate" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/s-brand.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/boost-balance.webp" alt="Boost &amp; Balance" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/ve-beauty.webp" alt="Vē Beauty Care" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/greenline.webp" alt="Greenline Creative Company" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/hepiq.webp" alt="HEPIQ" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/asimati.webp" alt="Asimati" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/nara.webp" alt="Nara by Naranj" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/casper-gambinis.webp" alt="Casper &amp; Gambini's" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/naranj.webp" alt="Naranj" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/shinon.webp" alt="Shinon" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/ms.webp" alt="MS" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/alaq-baghdad.webp" alt="Alaq Baghdad" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/adventure-planet.webp" alt="Adventure Planet" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/etana.webp" alt="Etana Production" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/sanmar.webp" alt="SANMAR" width="256" height="256" loading="lazy"></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="band pale">
     <div class="wrap">
       <p class="kick">Selected work</p>
       <h2>Results from real ad accounts.</h2>
@@ -439,7 +432,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     </div>
   </div>
 
-  <div class="band">
+  <div class="band pale">
     <div class="wrap">
       <p class="kick">What I do</p>
       <h2>Everything a paid campaign needs, from the pixel to the report.</h2>
@@ -454,7 +447,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     </div>
   </div>
 
-  <div class="band pale">
+  <div class="band">
     <div class="wrap">
       <p class="kick">How I think</p>
       <h2>Three things I've learned running campaigns in Iraq.</h2>
@@ -463,6 +456,19 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
         <a class="idea" href="#approach"><b>Website</b><h3>Messages matter, but not alone</h3><p>High-ticket buyers want to browse before they decide. A website linked to Meta properly turns that browsing into signals Meta can optimise on.</p><span>Read more →</span></a>
         <a class="idea" href="#approach"><b>Cash on delivery</b><h3>If they pay at the door, verify the cart</h3><p>An OTP step before Add to Cart gives Meta a signal it can trust, and gives you a phone number to follow up on WhatsApp.</p><span>Read more →</span></a>
       </div>
+    </div>
+  </div>
+
+  <div class="band pale clients">
+    <div class="wrap">
+      <div class="cl-head">
+        <div><p class="kick">Clients</p><h2>Brands I've worked with.</h2><p class="lede">From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.</p></div>
+        <p class="cl-n"><b>23</b><span>brands</span></p>
+      </div>
+    </div>
+    <div class="marquees mt" role="list" aria-label="Brands I've worked with.">
+      <div class="marquee"><ul class="track go"><li><img src="img/clients/lavender.webp" alt="Lavender" width="256" height="256" decoding="async"></li><li><img src="img/clients/misk-bank.webp" alt="Misk Islamic Bank" width="256" height="256" decoding="async"></li><li><img src="img/clients/jt.webp" alt="JT" width="256" height="256" decoding="async"></li><li><img src="img/clients/europcar.webp" alt="Europcar" width="256" height="256" decoding="async"></li><li><img src="img/clients/waterfront.webp" alt="Waterfront" width="256" height="256" decoding="async"></li><li><img src="img/clients/original-chicken.webp" alt="Original Chicken" width="256" height="256" decoding="async"></li><li><img src="img/clients/coming-soon.webp" alt="Client brand" width="256" height="256" decoding="async"></li><li><img src="img/clients/future-gate.webp" alt="Future Gate Real Estate" width="256" height="256" decoding="async"></li><li><img src="img/clients/s-brand.webp" alt="Client brand" width="256" height="256" decoding="async"></li><li><img src="img/clients/boost-balance.webp" alt="Boost &amp; Balance" width="256" height="256" decoding="async"></li><li><img src="img/clients/ve-beauty.webp" alt="Vē Beauty Care" width="256" height="256" decoding="async"></li><li><img src="img/clients/greenline.webp" alt="Greenline Creative Company" width="256" height="256" decoding="async"></li></ul><ul class="track go dup" aria-hidden="true"><li><img src="img/clients/lavender.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/misk-bank.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/jt.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/europcar.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/waterfront.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/original-chicken.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/coming-soon.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/future-gate.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/s-brand.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/boost-balance.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/ve-beauty.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/greenline.webp" alt="" width="256" height="256" decoding="async"></li></ul></div>
+      <div class="marquee"><ul class="track back"><li><img src="img/clients/hepiq.webp" alt="HEPIQ" width="256" height="256" decoding="async"></li><li><img src="img/clients/asimati.webp" alt="Asimati" width="256" height="256" decoding="async"></li><li><img src="img/clients/nara.webp" alt="Nara by Naranj" width="256" height="256" decoding="async"></li><li><img src="img/clients/casper-gambinis.webp" alt="Casper &amp; Gambini's" width="256" height="256" decoding="async"></li><li><img src="img/clients/naranj.webp" alt="Naranj" width="256" height="256" decoding="async"></li><li><img src="img/clients/shinon.webp" alt="Shinon" width="256" height="256" decoding="async"></li><li><img src="img/clients/ms.webp" alt="MS" width="256" height="256" decoding="async"></li><li><img src="img/clients/alaq-baghdad.webp" alt="Alaq Baghdad" width="256" height="256" decoding="async"></li><li><img src="img/clients/adventure-planet.webp" alt="Adventure Planet" width="256" height="256" decoding="async"></li><li><img src="img/clients/etana.webp" alt="Etana Production" width="256" height="256" decoding="async"></li><li><img src="img/clients/sanmar.webp" alt="SANMAR" width="256" height="256" decoding="async"></li></ul><ul class="track back dup" aria-hidden="true"><li><img src="img/clients/hepiq.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/asimati.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/nara.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/casper-gambinis.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/naranj.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/shinon.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/ms.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/alaq-baghdad.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/adventure-planet.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/etana.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/sanmar.webp" alt="" width="256" height="256" decoding="async"></li></ul></div>
     </div>
   </div>
 

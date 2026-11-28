@@ -326,10 +326,36 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 @media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}.sig div{grid-template-columns:minmax(0,1fr) 80px}.idea{padding:20px}.idea b{font-size:26px}}
 .stats{display:grid;gap:10px}.stats.s2{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chapter .lede+.lede{margin-top:12px}
-.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;--n:12}
-.logos li{flex:0 0 calc((100% - (var(--n) - 1) * 12px) / var(--n))}
-.logos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
-@media(max-width:600px){.logos{--n:4;gap:10px}.logos li{flex-basis:calc((100% - 30px) / 4)}.logos img{border-radius:10px}}
+/* client logos: two slow rows moving in opposite directions */
+.clients{padding-inline:0}
+.clients .wrap{padding-inline:max(5vw,16px)}
+.cl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.cl-n{margin:0;text-align:end}
+.cl-n b{display:block;font:600 clamp(56px,7vw,88px)/.9 var(--fh);color:var(--cobd)}
+.cl-n span{color:var(--mute);font-weight:600}
+.marquees{display:grid;gap:16px}
+.marquee{direction:ltr;display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{list-style:none;margin:0;padding:0 8px;display:flex;gap:16px;flex:none;animation:mq 55s linear infinite}
+.track.back{animation-direction:reverse;animation-duration:48s}
+.track li{flex:none;width:136px}
+.track img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(0,0,0,.08)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 16px))}}
+@media(max-width:760px){
+ .cl-head{grid-template-columns:minmax(0,1fr)}
+ .cl-n{text-align:start;display:flex;align-items:baseline;gap:10px}
+ .cl-n b{font-size:48px;display:inline}
+ .marquees{gap:12px}
+ .track{gap:12px;animation-duration:40s}.track.back{animation-duration:34s}
+ .track li{width:92px}
+ .track img{border-radius:16px}
+ @keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 12px))}}
+}
+@media(prefers-reduced-motion:reduce){
+ .track{animation:none}.track.dup{display:none}
+ .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}
+ .track li{scroll-snap-align:start}
+}
 
 :root{--fb:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;--fh:"Space Grotesk","IBM Plex Sans Arabic",sans-serif;--zoomtxt:"اضغط حتى تكبر";--wiretxt:"إشارة ترجع لـMeta: رقم موثّق ومشفّر"}
 body{line-height:1.7}
@@ -389,45 +415,12 @@ h1{font-size:clamp(30px,4.4vw,50px)}
         <div class="fig1"><b><bdi dir="ltr">$15K+</bdi> بالشهر</b><span>ميزانية أديرها لبراند واحد</span></div>
         <div class="fig1"><b>$0.19</b><span>سعر الرسالة بحملة جابت 5,413 محادثة، أرخص بـ54% من المعلنين المشابهين</span></div>
         <div class="fig1"><b>3.06x</b><span>ROAS بحملات TikTok لمتجر أونلاين</span></div>
-        <div class="fig1"><b><bdi dir="ltr">+21.1</bdi> مليون</b><span>مشاهدة YouTube لشركات عقارية</span></div>
+        <div class="fig1"><b><bdi dir="ltr">+21.1</bdi> مليون</b><span>مشاهدة YouTube بـ20 يوم</span></div>
       </div>
     </div>
   </div>
 
   <div class="band">
-    <div class="wrap">
-      <p class="kick">العملاء</p>
-      <h2>براندات اشتغلت وياها.</h2>
-      <p class="lede">من مصارف وشركات عقارية، لمطاعم ومحلات ومنصات تعليم وبراندات تجميل بالعراق.</p>
-      <ul class="logos mt" aria-label="براندات اشتغلت وياها.">
-        <li><img src="img/clients/lavender.webp" alt="Lavender" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/misk-bank.webp" alt="Misk Islamic Bank" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/jt.webp" alt="JT" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/europcar.webp" alt="Europcar" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/waterfront.webp" alt="Waterfront" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/original-chicken.webp" alt="Original Chicken" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/coming-soon.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/future-gate.webp" alt="Future Gate Real Estate" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/s-brand.webp" alt="Client brand" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/boost-balance.webp" alt="Boost &amp; Balance" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/ve-beauty.webp" alt="Vē Beauty Care" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/greenline.webp" alt="Greenline Creative Company" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/hepiq.webp" alt="HEPIQ" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/asimati.webp" alt="Asimati" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/nara.webp" alt="Nara by Naranj" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/casper-gambinis.webp" alt="Casper &amp; Gambini's" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/naranj.webp" alt="Naranj" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/shinon.webp" alt="Shinon" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/ms.webp" alt="MS" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/alaq-baghdad.webp" alt="Alaq Baghdad" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/adventure-planet.webp" alt="Adventure Planet" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/etana.webp" alt="Etana Production" width="256" height="256" loading="lazy"></li>
-        <li><img src="img/clients/sanmar.webp" alt="SANMAR" width="256" height="256" loading="lazy"></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="band pale">
     <div class="wrap">
       <p class="kick">أبرز الشغل</p>
       <h2>نتائج من حسابات إعلانية حقيقية.</h2>
@@ -444,7 +437,7 @@ h1{font-size:clamp(30px,4.4vw,50px)}
     </div>
   </div>
 
-  <div class="band">
+  <div class="band pale">
     <div class="wrap">
       <p class="kick">شنو أقدّم</p>
       <h2>كل شي تحتاجه الحملة، من الـPixel لحد التقرير.</h2>
@@ -459,7 +452,7 @@ h1{font-size:clamp(30px,4.4vw,50px)}
     </div>
   </div>
 
-  <div class="band pale">
+  <div class="band">
     <div class="wrap">
       <p class="kick">شلون أفكر</p>
       <h2>3 أشياء تعلمتها من إدارة الحملات بالعراق.</h2>
@@ -468,6 +461,19 @@ h1{font-size:clamp(30px,4.4vw,50px)}
         <a class="idea" href="#approach"><b>الموقع</b><h3>حملات الرسائل مهمة، بس مو وحدها</h3><p>زبون المنتج الغالي يحب يتصفح قبل ما يقرر. والموقع المربوط صح يحوّل هذا التصفح لإشارات تشتغل عليها Meta.</p><span>اقرأ أكثر ←</span></a>
         <a class="idea" href="#approach"><b>الدفع عند الاستلام</b><h3>إذا الدفع عند الباب، وثّق السلة</h3><p>خطوة OTP قبل الـAdd to Cart تعطي Meta إشارة تكدر تعتمد عليها، وتعطيك رقم الزبون حتى تتابعه بالواتساب.</p><span>اقرأ أكثر ←</span></a>
       </div>
+    </div>
+  </div>
+
+  <div class="band pale clients">
+    <div class="wrap">
+      <div class="cl-head">
+        <div><p class="kick">العملاء</p><h2>براندات اشتغلت وياها.</h2><p class="lede">من مصارف وشركات عقارية، لمطاعم ومحلات ومنصات تعليم وبراندات تجميل بالعراق.</p></div>
+        <p class="cl-n"><b>23</b><span>براند</span></p>
+      </div>
+    </div>
+    <div class="marquees mt" role="list" aria-label="براندات اشتغلت وياها.">
+      <div class="marquee"><ul class="track go"><li><img src="img/clients/lavender.webp" alt="Lavender" width="256" height="256" decoding="async"></li><li><img src="img/clients/misk-bank.webp" alt="Misk Islamic Bank" width="256" height="256" decoding="async"></li><li><img src="img/clients/jt.webp" alt="JT" width="256" height="256" decoding="async"></li><li><img src="img/clients/europcar.webp" alt="Europcar" width="256" height="256" decoding="async"></li><li><img src="img/clients/waterfront.webp" alt="Waterfront" width="256" height="256" decoding="async"></li><li><img src="img/clients/original-chicken.webp" alt="Original Chicken" width="256" height="256" decoding="async"></li><li><img src="img/clients/coming-soon.webp" alt="Client brand" width="256" height="256" decoding="async"></li><li><img src="img/clients/future-gate.webp" alt="Future Gate Real Estate" width="256" height="256" decoding="async"></li><li><img src="img/clients/s-brand.webp" alt="Client brand" width="256" height="256" decoding="async"></li><li><img src="img/clients/boost-balance.webp" alt="Boost &amp; Balance" width="256" height="256" decoding="async"></li><li><img src="img/clients/ve-beauty.webp" alt="Vē Beauty Care" width="256" height="256" decoding="async"></li><li><img src="img/clients/greenline.webp" alt="Greenline Creative Company" width="256" height="256" decoding="async"></li></ul><ul class="track go dup" aria-hidden="true"><li><img src="img/clients/lavender.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/misk-bank.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/jt.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/europcar.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/waterfront.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/original-chicken.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/coming-soon.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/future-gate.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/s-brand.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/boost-balance.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/ve-beauty.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/greenline.webp" alt="" width="256" height="256" decoding="async"></li></ul></div>
+      <div class="marquee"><ul class="track back"><li><img src="img/clients/hepiq.webp" alt="HEPIQ" width="256" height="256" decoding="async"></li><li><img src="img/clients/asimati.webp" alt="Asimati" width="256" height="256" decoding="async"></li><li><img src="img/clients/nara.webp" alt="Nara by Naranj" width="256" height="256" decoding="async"></li><li><img src="img/clients/casper-gambinis.webp" alt="Casper &amp; Gambini's" width="256" height="256" decoding="async"></li><li><img src="img/clients/naranj.webp" alt="Naranj" width="256" height="256" decoding="async"></li><li><img src="img/clients/shinon.webp" alt="Shinon" width="256" height="256" decoding="async"></li><li><img src="img/clients/ms.webp" alt="MS" width="256" height="256" decoding="async"></li><li><img src="img/clients/alaq-baghdad.webp" alt="Alaq Baghdad" width="256" height="256" decoding="async"></li><li><img src="img/clients/adventure-planet.webp" alt="Adventure Planet" width="256" height="256" decoding="async"></li><li><img src="img/clients/etana.webp" alt="Etana Production" width="256" height="256" decoding="async"></li><li><img src="img/clients/sanmar.webp" alt="SANMAR" width="256" height="256" decoding="async"></li></ul><ul class="track back dup" aria-hidden="true"><li><img src="img/clients/hepiq.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/asimati.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/nara.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/casper-gambinis.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/naranj.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/shinon.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/ms.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/alaq-baghdad.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/adventure-planet.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/etana.webp" alt="" width="256" height="256" decoding="async"></li><li><img src="img/clients/sanmar.webp" alt="" width="256" height="256" decoding="async"></li></ul></div>
     </div>
   </div>
 
