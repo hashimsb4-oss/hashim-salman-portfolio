@@ -1,0 +1,4 @@
+:root{--bg:light-dark(#fffcf8,#120d0a);--ink:light-dark(#1a120d,#f6eee7);--mute:light-dark(#5e5148,#b9aa9e);
+--pale:light-dark(#f8ece3,#24170f);--line:light-dark(#ecd8ca,#3d2a1f);--card:light-dark(#ffffff,#1a120d);
+--cob:#a9482a;--cobd:light-dark(#8f3b21,#ff9f7a);--coral:#2f6f6a;--ok:light-dark(#0f8a5a,#3ad19a);--night:#150f0c;
+--dline:#35271f;--dcard:#1b140f;--dcard2:#231a14;--dline2:#45342a;--dtrack:#271d17;--dmute:#b9aa9e;--dink:#f6eee7;--kickon:#ffd0b8;--shadow:rgba(70,20,5,.35);--warn:#b42318;--onacc:#fff}

@@ -11,7 +11,7 @@ Both pages are generated, so English and Arabic always share the same design:
 - `src/content.py`: every text, in English and Arabic side by side, plus the campaign data
 - `src/template.html`: page structure
 - `src/style.css`: styles
-- `src/theme.css`: the colour palette (emerald). Other palettes are in `themes/`; copy one over `src/theme.css` to switch
+- `src/theme.css`: the colour palette (charcoal & lime). Other palettes are in `themes/`; copy one over `src/theme.css` to switch
 
 After any change run `python3 tools/build.py`. It writes `index.html` (English) and `ar.html` (Arabic).
 Images live in `img/`.
