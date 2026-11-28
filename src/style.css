@@ -306,7 +306,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 /* client logos: two slow rows moving in opposite directions */
 .clients{padding-inline:0}
 .clients .wrap{padding-inline:max(5vw,16px)}
-.cl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.cl-head{display:block}
 .cl-n{margin:0;text-align:end}
 .cl-n b{display:block;font:600 clamp(56px,7vw,88px)/.9 var(--fh);color:var(--cobd)}
 .cl-n span{color:var(--mute);font-weight:600}

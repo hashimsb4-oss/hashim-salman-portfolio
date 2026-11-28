@@ -101,8 +101,6 @@ T = {
     'براندات اشتغلت وياها.'),
 'cl_lede': ('From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.',
     'من مصارف وشركات عقارية، لمطاعم ومحلات ومنصات تعليم وبراندات تجميل بالعراق.'),
-'cl_count': ('brands',
-    'براند'),
 'sw_kick': ('Selected work',
     'أبرز الشغل'),
 'sw_h2': ('Results from real ad accounts.',

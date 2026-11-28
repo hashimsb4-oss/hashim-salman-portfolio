@@ -328,7 +328,7 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
 /* client logos: two slow rows moving in opposite directions */
 .clients{padding-inline:0}
 .clients .wrap{padding-inline:max(5vw,16px)}
-.cl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.cl-head{display:block}
 .cl-n{margin:0;text-align:end}
 .cl-n b{display:block;font:600 clamp(56px,7vw,88px)/.9 var(--fh);color:var(--cobd)}
 .cl-n span{color:var(--mute);font-weight:600}
@@ -462,7 +462,6 @@ dialog::backdrop{background:rgba(5,8,18,.9)}
     <div class="wrap">
       <div class="cl-head">
         <div><p class="kick">Clients</p><h2>Brands I've worked with.</h2><p class="lede">From banks and real-estate developers to restaurants, retail, education and beauty brands across Iraq.</p></div>
-        <p class="cl-n"><b>23</b><span>brands</span></p>
       </div>
     </div>
     <div class="marquees mt" role="list" aria-label="Brands I've worked with.">
