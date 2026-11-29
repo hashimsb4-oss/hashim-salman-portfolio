@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- OpenAI Ads Measurement Pixel (ChatGPT ads) -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"3TXvyt55kpcHhV11xJdiSS",debug:true});</script>
 <title>[[title]]</title>
 <meta name="description" content="[[desc]]">
 <meta name="theme-color" content="[[@themecolor]]">
@@ -427,6 +429,9 @@ document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click'
  document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
  const f=b.dataset.f;document.querySelectorAll('.case[data-p]').forEach(a=>a.style.display=(f==='all'||a.dataset.p===f)?'':'none');}));
 
+const track=(ev,data,opt)=>{try{if(window.oaiq)window.oaiq('measure',ev,data,opt)}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me"],a[href^="mailto:"]');if(!a)return;
+ track('lead_created',{type:'customer_action'},{event_id:'lead_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});},true);
 const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('#links a,#sheet a:not(.btn)')];
 const alias={results:'work',funnel:'approach'};
 views.forEach((v,i)=>{const n=views[(i+1)%views.length].dataset.view;const a=document.createElement('a');a.className='nextp';a.href='#'+n;
@@ -441,7 +446,8 @@ const show=()=>{let h=(location.hash||'#home').slice(1);h=alias[h]||h;if(!views.
  views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));
  links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const ll=document.getElementById('langLink');if(ll)ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
- setMenu(false);window.scrollTo(0,0);};
+ setMenu(false);window.scrollTo(0,0);
+ track('page_viewed',{type:'contents',contents:[{id:h,name:D.names[h],content_type:'page'}]});};
 window.addEventListener('hashchange',show);show();
 
 const wg=document.getElementById('workGrid');const DIR=document.documentElement.dir==='rtl'?-1:1;
