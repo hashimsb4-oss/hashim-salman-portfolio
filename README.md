@@ -6,16 +6,20 @@ Senior media buyer based in Baghdad. Website × Meta funnels, Meta, TikTok, Goog
 
 ## Editing
 
-Both pages are generated, so English and Arabic always share the same design:
+The site is generated, so every page and both languages share one design:
 
-- `src/content.py`: every text, in English and Arabic side by side, plus the campaign data
-- `src/template.html`: page structure
-- `src/style.css`: styles
-- `src/theme.css`: the colour palette (charcoal & lime). Other palettes are in `themes/`; copy one over `src/theme.css` to switch
+- `src/content.py`: every text, English and Arabic side by side, plus campaign data
+- `src/template.html`: page structure (one section per page)
+- `src/style.css` and `src/theme.css`: styles and colour palette (other palettes in `themes/`)
 
-The Arabic switch is hidden for now: set `SHOW_ARABIC = True` in `tools/build.py` to bring it back.
+Run `python3 tools/build.py` after any change. It writes one real page per section
+(`/`, `/work/`, `/approach/`, `/youtube/`, `/automation/`, `/contact/`, Arabic under `/ar/`),
+plus `sitemap.xml`, `robots.txt` and `404.html`. All content is plain HTML, so search engines
+and ChatGPT search can read it without JavaScript.
 
-After any change run `python3 tools/build.py`. It writes `index.html` (English) and `ar.html` (Arabic).
-Images live in `img/`.
+- Arabic switch: hidden for now; set `SHOW_ARABIC = True` in `tools/build.py`.
+- Custom domain: change `SITE` in `tools/build.py`.
+- The OpenAI Ads pixel sits in the page head of every page (`page_viewed`), and a
+  `lead_created` event fires on every WhatsApp or email tap.
 
 Contact: 0771 721 0050 · hashims.b.4@gmail.com

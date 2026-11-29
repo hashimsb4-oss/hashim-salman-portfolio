@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- OpenAI Ads Measurement Pixel (ChatGPT ads) -->
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"3TXvyt55kpcHhV11xJdiSS"});</script>
-<title>[[title]]</title>
-<meta name="description" content="[[desc]]">
+[[@redirect]]<title>[[@ptitle]]</title>
+<meta name="description" content="[[@pdesc]]">
+<link rel="canonical" href="[[@url]]">
+[[@robots]]
 <meta name="theme-color" content="[[@themecolor]]">
-<meta property="og:title" content="[[title]]">
-<meta property="og:description" content="[[og_desc]]">
+<meta property="og:title" content="[[@ptitle]]">
+<meta property="og:description" content="[[@pdesc]]">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://hashimsb4-oss.github.io/hashim-salman-portfolio/img/og.jpg">
 <meta property="og:url" content="[[@url]]">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,8 +24,9 @@
 [[@css]]
 [[@langcss]]
 </style>
+[[@schema]]
 </head>
-<body>
+<body data-page="[[@page]]" data-pagename="[[@pagename]]">
 <header><nav class="nav" aria-label="[[aria_main]]">
   <a class="logo" href="#home"><b>HS</b>[[name]]</a>
   <div class="links" id="links">
@@ -268,6 +272,8 @@
         <details><summary>[[q1]]</summary><p>[[a1]]</p></details>
         <details><summary>[[q2]]</summary><p>[[a2]]</p></details>
         <details><summary>[[q3]]</summary><p>[[a3]]</p></details>
+        <details><summary>[[q5]]</summary><p>[[a5]]</p></details>
+        <details><summary>[[q6]]</summary><p>[[a6]]</p></details>
         <details><summary>[[q4]]</summary><p>[[a4]]</p></details>
       </div>
     </div>
@@ -405,55 +411,29 @@
 
 <script>
 {
-const D=[[@data]];
-const L=D.l;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelectorAll('[data-flow]').forEach(e=>e.innerHTML=D.flow);
+const L=[[@data]];
+const PAGE=document.body.dataset.page;
+const track=(ev,data,opt)=>{try{if(window.oaiq)window.oaiq('measure',ev,data,opt)}catch(_){}};
+/* OpenAI Ads pixel: one page view per page, a lead on every WhatsApp or email tap */
+if(!window.__redirecting)track('page_viewed',{type:'contents',contents:[{id:PAGE,name:document.body.dataset.pagename,content_type:'page'}]});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me"],a[href^="mailto:"]');if(!a)return;
+ track('lead_created',{type:'customer_action'},{event_id:'lead_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});},true);
 
-const ads=[["AD-10",245,.29],["AD-6",211,.35],["AD-7",167,.43],["AD-5",307,.48],["AD-11",137,.52],["AD-8",113,.53],["AD-4",172,.61],["AD-1",101,.72],["AD-3",76,.80],["AD-12",217,.81],["AD-2",80,.91]];
-const atcBars=()=>ads.map(([n,r,c],i)=>`<div class="bar${i==0?' best':''}"><span>${n}</span><div class="tr"><div class="fl" style="width:${(c/.91*100).toFixed(1)}%">${r} ${esc(L.carts)}</div></div><b>$${c.toFixed(2)}</b></div>`).join('');
-
-document.getElementById('ytBars').innerHTML=D.yt.map(a=>`<div class="bar" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 56px"><span style="color:var(--dmute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.short)}</span><div class="tr"><div class="fl" style="width:${a.vr/31*100}%"></div></div><b>${a.vr}%</b></div>`).join('');
-document.getElementById('ytCards').innerHTML=D.yt.map(a=>`<div class="ytc"><figure class="shot"><button data-zoom="img/${a.img}.webp"><img src="img/${a.img}.webp" alt="${esc(L.ytAlt+' '+a.t)}" loading="lazy"></button><figcaption>${esc(L.ytCap)}</figcaption></figure><div><span class="pill">${esc(a.len)}</span><h3 style="margin-top:12px;font-size:24px">${esc(a.t)}</h3><dl><div><dt>${esc(L.imp)}</dt><dd>${a.imp}</dd></div><div><dt>${esc(L.tv)}</dt><dd>${a.v}</dd></div><div><dt>${esc(L.vr)}</dt><dd>${a.vr}%</dd></div><div><dt>${esc(a.k)}</dt><dd>${a.kv}</dd></div><div><dt>${esc(L.spend)}</dt><dd>${a.cost}</dd></div></dl></div></div>`).join('');
-
-const shot=([f,c])=>`<figure class="shot"><div class="chrome"><i></i><i></i><i></i></div><button data-zoom="img/${f}.webp"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`;
-document.getElementById('cases').innerHTML=D.cases.map(c=>`<article class="case" data-p="${c.p}"${c.narrow?' data-narrow':''}>
- <div class="shots">${c.imgs.map(shot).join('')}</div>
- <div><p class="kick">${esc(c.k)}</p><h2 style="font-size:clamp(24px,2.6vw,32px)">${esc(c.t)}</h2><p class="lede" style="font-size:16px">${esc(c.d)}</p>
- ${c.s?`<div class="stats mt">${c.s.map(([b,l])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
- ${c.bars?`<h3 class="mt" style="font-size:17px">${esc(c.bars)}</h3><div class="bars">${atcBars()}</div>`:''}
- ${c.table?`<div class="scroll mt"><table class="stack"><thead><tr>${c.table[0].map((h,i)=>`<th${i>1?' class="num"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.table.slice(1).map(r=>`<tr>${r.map((v,i)=>`<td data-l="${esc(c.table[0][i])}"${i>1?' class="num"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
- ${c.link?`<p class="mt"><a href="${c.link[0]}" style="font-weight:600;color:var(--cobd)">${esc(c.link[1])}</a></p>`:''}
- </div></article>`).join('');
 document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
  const f=b.dataset.f;document.querySelectorAll('.case[data-p]').forEach(a=>a.style.display=(f==='all'||a.dataset.p===f)?'':'none');}));
 
-const track=(ev,data,opt)=>{try{if(window.oaiq)window.oaiq('measure',ev,data,opt)}catch(_){}};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me"],a[href^="mailto:"]');if(!a)return;
- track('lead_created',{type:'customer_action'},{event_id:'lead_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});},true);
-const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('#links a,#sheet a:not(.btn)')];
-const alias={results:'work',funnel:'approach'};
-views.forEach((v,i)=>{const n=views[(i+1)%views.length].dataset.view;const a=document.createElement('a');a.className='nextp';a.href='#'+n;
- a.innerHTML=`<span><small></small><b></b><small></small></span><i aria-hidden="true">${L.arrow}</i>`;
- const sm=a.querySelectorAll('small');sm[0].textContent=L.nextPage;a.querySelector('b').textContent=D.names[n];sm[1].textContent=D.blurb[n];v.appendChild(a);});
 const menuBtn=document.getElementById('menuBtn'),sheet=document.getElementById('sheet');
 const setMenu=o=>{sheet.hidden=!o;menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?L.menuClose:L.menuOpen);document.body.style.overflow=o?'hidden':''};
 menuBtn.addEventListener('click',()=>setMenu(sheet.hidden));
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)setMenu(false)});
-const show=()=>{let h=(location.hash||'#home').slice(1);h=alias[h]||h;if(!views.some(v=>v.dataset.view===h))h='home';
- views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));
- links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const ll=document.getElementById('langLink');if(ll)ll.href=ll.dataset.base+(h==='home'?'':'#'+h);
- setMenu(false);window.scrollTo(0,0);
- track('page_viewed',{type:'contents',contents:[{id:h,name:D.names[h],content_type:'page'}]});};
-window.addEventListener('hashchange',show);show();
 
-const wg=document.getElementById('workGrid');const DIR=document.documentElement.dir==='rtl'?-1:1;
-const step=d=>{const c=wg.querySelector('.work');wg.scrollBy({left:(c.offsetWidth+14)*d*DIR,behavior:'smooth'})};
-document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.car)));
-wg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(DIR);if(e.key==='ArrowLeft')step(-DIR)});
+const wg=document.getElementById('workGrid');
+if(wg){const DIR=document.documentElement.dir==='rtl'?-1:1;
+ const step=d=>{const c=wg.querySelector('.work');wg.scrollBy({left:(c.offsetWidth+14)*d*DIR,behavior:'smooth'})};
+ document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.car)));
+ wg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(DIR);if(e.key==='ArrowLeft')step(-DIR)});}
 
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbw=document.getElementById('lbw'),lbz=document.getElementById('lbz');
 const setZoom=on=>{lbw.classList.toggle('pan',on);lbz.textContent=on?L.fit:L.zoomIn;
@@ -465,7 +445,8 @@ lbz.addEventListener('click',()=>setZoom(!lbw.classList.contains('pan')));
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lbw.addEventListener('click',e=>{if(e.target===lbw)lb.close()});
 
-document.getElementById('brief').addEventListener('submit',e=>{e.preventDefault();
+const brief=document.getElementById('brief');
+if(brief)brief.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
  const msg=`${L.waHi} ${v('f-name')}${v('f-biz')?' '+L.waFrom+' '+v('f-biz'):''}.\n${L.waNeed} ${v('f-need')}\n${L.waBud} ${v('f-bud')}${v('f-msg')?'\n'+v('f-msg'):''}`;
  const go=document.getElementById('waGo');go.href='https://wa.me/9647717210050?text='+encodeURIComponent(msg);go.style.display='inline-flex';
